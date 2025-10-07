@@ -20,7 +20,7 @@ export function SharedUIDemoScreen() {
 
         {/* Counter Example */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Counter Example</Text>
+          <Text style={styles.sectionTitle}>Counter</Text>
           <Text style={styles.countText}>Count: {count}</Text>
           <View style={styles.buttonGroup}>
             <Button
