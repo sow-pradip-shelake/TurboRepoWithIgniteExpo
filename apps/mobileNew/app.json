@@ -62,6 +62,9 @@
   "extra": {
     "ignite": {
       "version": "11.2.1"
+    },
+    "eas": {
+      "projectId": "9356e55b-efb0-403a-8c2b-e8206df21c74"
     }
   }
 }
