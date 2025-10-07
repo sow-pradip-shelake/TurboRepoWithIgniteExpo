@@ -1,0 +1,12 @@
+# EAS Build - Include necessary files that are gitignored
+
+# DO NOT IGNORE these paths even if they're in .gitignore
+!packages/ui/dist
+!packages/ui/dist/**/*
+
+# Standard ignores for EAS
+node_modules/
+.expo/
+.next/
+.git/
+*.log
