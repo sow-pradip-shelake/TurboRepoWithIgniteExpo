@@ -1,0 +1,35 @@
+{
+  "name": "turborepo-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "@expo/config-plugins": "^54.0.2",
+    "ajv": "^8.17.1",
+    "babel-preset-expo": "^54.0.3",
+    "expo": "~54.0.12",
+    "expo-asset": "^12.0.9",
+    "expo-constants": "^18.0.9",
+    "expo-font": "^14.0.8",
+    "expo-linking": "^8.0.8",
+    "expo-modules-core": "^3.0.20",
+    "expo-splash-screen": "^31.0.10",
+    "expo-status-bar": "^3.0.8",
+    "turbo": "^2.0.0",
+    "typescript": "^5.3.3"
+  },
+  "packageManager": "npm@10.2.4",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
