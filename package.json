@@ -9,6 +9,9 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
+    "dev:web": "turbo run dev --filter=web",
+    "dev:mobile": "turbo run dev --filter=mobile",
+    "mobile:dev": "yarn run dev:mobile",
     "lint": "turbo run lint",
     "type-check": "turbo run type-check",
     "clean": "turbo run clean"
@@ -28,7 +31,7 @@
     "turbo": "^2.0.0",
     "typescript": "^5.3.3"
   },
-  "packageManager": "npm@10.2.4",
+  "packageManager": "yarn@4.5.3",
   "engines": {
     "node": ">=18.0.0"
   }

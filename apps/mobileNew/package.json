@@ -8,7 +8,7 @@
     "build": "tsc --noEmit",
     "type-check": "tsc --noEmit",
     "clean": "rm -rf .expo node_modules",
-    "postinstall": "cd ../../packages/ui && npm run build",
+    "postinstall": "cd ../../packages/ui && yarn run build",
     "start": "expo start --dev-client",
     "android": "expo run:android",
     "ios": "expo run:ios",
