@@ -1,6 +1,7 @@
 import React, { useState } from "react"
 import { View, StyleSheet } from "react-native"
-import { Button, Alert } from "@repo/ui/native"
+import { Alert, Card } from "@repo/ui"
+import { Button } from "@repo/ui/native"
 import { Screen } from "../components/Screen"
 import { Text } from "../components/Text"
 import { spacing } from "../theme/spacing"
@@ -15,8 +16,38 @@ export function SharedUIDemoScreen() {
       <View style={styles.container}>
         <Text style={styles.title}>Shared UI Components</Text>
         <Text style={styles.subtitle}>
-          Using Button component from @repo/ui package
+          Using shared components from @repo/ui package (Hybrid Architecture)
         </Text>
+
+        {/* Card Examples - Fully Shared Components */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Shared Card Components</Text>
+          <Text style={styles.description}>
+            These Card components use React Native Web and work identically on both web and mobile
+          </Text>
+          
+          <Card
+            title="Product Card"
+            description="This is a basic card component that works on both web and mobile platforms using React Native Web."
+            variant="default"
+            style={styles.cardSpacing}
+          />
+          
+          <Card
+            title="Elevated Card"
+            description="An elevated card with enhanced shadow for better visual hierarchy."
+            variant="elevated"
+            style={styles.cardSpacing}
+          />
+          
+          <Card
+            title="Interactive Card"
+            description="This card is pressable and shows how interactions work across platforms."
+            variant="outlined"
+            onPress={() => Alert.success("Card pressed!", "Interaction")}
+            style={styles.cardSpacing}
+          />
+        </View>
 
         {/* Counter Example */}
         <View style={styles.section}>
@@ -179,5 +210,14 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.textDim,
     textAlign: "center",
+  },
+  description: {
+    fontSize: 14,
+    color: colors.textDim,
+    marginBottom: spacing.md,
+    lineHeight: 20,
+  },
+  cardSpacing: {
+    marginBottom: spacing.sm,
   },
 })
