@@ -8,6 +8,10 @@
       "extends": "production",
       "distribution": "internal",
       "developmentClient": true, 
+      "env": {
+        "YARN_ENABLE_IMMUTABLE_INSTALLS": "false",
+        "YARN_ENABLE_GLOBAL_CACHE": "false"
+      },
       "channel": "development", 
       "android": {
         "gradleCommand": ":app:assembleDebug"
@@ -34,6 +38,11 @@
       "android": { 
         "buildType": "apk",
         "gradleCommand": ":app:assembleRelease"
+      },
+      "env": {
+        "APP_VARIANT": "preview",
+        "YARN_ENABLE_IMMUTABLE_INSTALLS": "false",
+        "YARN_ENABLE_GLOBAL_CACHE": "false"
       }
     },
     "apk": {
@@ -49,7 +58,12 @@
     },
     "production": {
       "autoIncrement": true, 
-      "channel": "production"
+      "channel": "production",
+      "env": {
+        "APP_VARIANT": "production",
+        "YARN_ENABLE_IMMUTABLE_INSTALLS": "false",
+        "YARN_ENABLE_GLOBAL_CACHE": "false"
+      }
     }
   },
   "submit": {

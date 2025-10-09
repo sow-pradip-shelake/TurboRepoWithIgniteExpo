@@ -1,6 +1,5 @@
 // React Native components
 export { Button } from './Button';
-export { Alert } from './Alert';
 
 // Shared components (React Native Web - works on both web and native)
 export { Card, Avatar } from '../ui-shared';

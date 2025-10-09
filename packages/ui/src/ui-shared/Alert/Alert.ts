@@ -1,4 +1,4 @@
-import type { AlertOptions, AlertService } from '../common/types';
+import type { AlertOptions, AlertService } from '../../common/types';
 
 class AlertServiceWeb implements AlertService {
   show(options: AlertOptions): void {
