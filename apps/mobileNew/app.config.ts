@@ -49,6 +49,6 @@ module.exports = ({ config }: ConfigContext): Partial<ExpoConfig> => {
         ],
       },
     },
-    plugins: [...existingPlugins, require("./plugins/withSplashScreen").withSplashScreen],
+    plugins: [...existingPlugins, "expo-router", require("./plugins/withSplashScreen").withSplashScreen],
   }
 }

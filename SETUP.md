@@ -5,12 +5,14 @@
 Your Turborepo monorepo is now set up with:
 
 ### 📦 Packages
+
 - **`packages/ui`** - Shared UI component library with TypeScript
   - Separate exports for web (`@repo/ui`) and native (`@repo/ui/native`)
   - Button component with multiple variants (primary, secondary, outline)
   - **Compatible with React 18.2+ and React 19+**
 
 ### 📱 Apps
+
 - **`apps/web`** - Next.js 14 app with TypeScript and Tailwind CSS (React 18)
 - **`apps/mobileNew`** - React Native app with **Ignite CLI boilerplate** and Expo (React 19)
 
@@ -60,6 +62,7 @@ npm run dev
 ```
 
 Then:
+
 - Press `i` for iOS Simulator (Mac only)
 - Press `a` for Android Emulator
 - Press `w` for Web browser
@@ -76,6 +79,7 @@ npm run dev
 ```
 
 This will start:
+
 - UI package in watch mode
 - Web app dev server
 - Mobile app Expo dev server
@@ -134,6 +138,7 @@ turborepo-monorepo/
 The `@repo/ui` package provides platform-specific components:
 
 **For Web (Next.js):**
+
 ```typescript
 import { Button } from '@repo/ui';
 
@@ -143,6 +148,7 @@ import { Button } from '@repo/ui';
 ```
 
 **For Mobile (React Native):**
+
 ```typescript
 import { Button } from '@repo/ui/native';
 
@@ -154,6 +160,7 @@ import { Button } from '@repo/ui/native';
 ### TypeScript Configuration
 
 All workspaces use TypeScript with strict mode enabled:
+
 - `packages/ui` - Compiles to `dist/` directory
 - `apps/web` - Next.js handles TypeScript compilation
 - `apps/mobile` - Expo handles TypeScript compilation
@@ -161,6 +168,7 @@ All workspaces use TypeScript with strict mode enabled:
 ### Turborepo Pipeline
 
 The `turbo.json` defines the build pipeline:
+
 - `build` - Builds all packages and apps (with dependency ordering)
 - `dev` - Runs all apps in development mode
 - `lint` - Lints all workspaces
@@ -207,6 +215,7 @@ npm run clean
 ## 📱 Mobile App Notes
 
 The mobile app is configured with:
+
 - **Expo SDK 50** - Latest stable Expo version
 - **Expo Router** - File-based routing (similar to Next.js)
 - **Metro bundler** - Configured for monorepo support
@@ -217,6 +226,7 @@ The structure follows Ignite conventions for a clean, scalable architecture.
 ## 🌐 Web App Notes
 
 The web app includes:
+
 - **Next.js 14** - With App Router
 - **Tailwind CSS** - For styling
 - **TypeScript** - Full type safety
@@ -227,6 +237,7 @@ The web app includes:
 ### Adding More Shared Components
 
 Edit `packages/ui/src/web/` and `packages/ui/src/native/` to add more components like:
+
 - Input fields
 - Cards
 - Modals
@@ -242,6 +253,7 @@ Edit `packages/ui/src/web/` and `packages/ui/src/native/` to add more components
 ### Metro bundler issues (Mobile)
 
 If you encounter module resolution issues:
+
 ```bash
 cd apps/mobile
 npm start -- --clear
@@ -250,6 +262,7 @@ npm start -- --clear
 ### TypeScript errors
 
 Rebuild the UI package:
+
 ```bash
 cd packages/ui
 npm run build
@@ -258,6 +271,7 @@ npm run build
 ### Dependency issues
 
 Clear all node_modules and reinstall:
+
 ```bash
 npm run clean
 rm -rf node_modules

@@ -19,6 +19,7 @@ import { Button } from "@repo/ui/native"
 A reusable button component with multiple variants.
 
 **Props:**
+
 - `children: React.ReactNode` - Button content/text
 - `variant?: 'primary' | 'secondary' | 'outline'` - Visual style (default: 'primary')
 - `onPress?: (event) => void` - Press handler
@@ -73,6 +74,7 @@ export function MyScreen() {
 ## Demo Screen
 
 Check out `app/screens/SharedUIDemo.tsx` for a comprehensive example of using the shared Button component with:
+
 - Counter functionality
 - Message displays
 - All three variants (primary, secondary, outline)
@@ -109,12 +111,14 @@ The shared UI package peer dependencies are configured to accept both React 18 a
 If you see `Cannot find module '@repo/ui/native'`:
 
 1. Make sure you've installed dependencies:
+
    ```bash
    cd /path/to/TurboWithAllProj
    npm install
    ```
 
 2. Build the UI package:
+
    ```bash
    cd packages/ui
    npm run build

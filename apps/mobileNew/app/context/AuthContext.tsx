@@ -13,9 +13,7 @@ export type AuthContextType = {
 
 export const AuthContext = createContext<AuthContextType | null>(null)
 
-export interface AuthProviderProps {}
-
-export const AuthProvider: FC<PropsWithChildren<AuthProviderProps>> = ({ children }) => {
+export const AuthProvider: FC<PropsWithChildren> = ({ children }) => {
   const [authToken, setAuthToken] = useMMKVString("AuthProvider.authToken")
   const [authEmail, setAuthEmail] = useMMKVString("AuthProvider.authEmail")
 

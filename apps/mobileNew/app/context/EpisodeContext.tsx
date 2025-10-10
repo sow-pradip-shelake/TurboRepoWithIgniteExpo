@@ -26,9 +26,7 @@ export type EpisodeContextType = {
 
 export const EpisodeContext = createContext<EpisodeContextType | null>(null)
 
-export interface EpisodeProviderProps {}
-
-export const EpisodeProvider: FC<PropsWithChildren<EpisodeProviderProps>> = ({ children }) => {
+export const EpisodeProvider: FC<PropsWithChildren> = ({ children }) => {
   const [episodes, setEpisodes] = useState<EpisodeItem[]>([])
   const [favorites, setFavorites] = useState<string[]>([])
   const [favoritesOnly, setFavoritesOnly] = useState<boolean>(false)

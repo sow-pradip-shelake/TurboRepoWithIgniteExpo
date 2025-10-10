@@ -20,13 +20,13 @@ This document details all the setup steps required to integrate an Ignite Expo R
 ```json
 {
   "peerDependencies": {
-    "react": "^18.2.0 || ^19.0.0",  // ✅ Support both React 18 and 19
+    "react": "^18.2.0 || ^19.0.0", // ✅ Support both React 18 and 19
     "react-native": "*"
   },
   "devDependencies": {
-    "@types/react": "^19.0.0",      // ✅ Use React 19 types
+    "@types/react": "^19.0.0", // ✅ Use React 19 types
     "@types/react-native": "^0.73.0",
-    "react": "^19.0.0",              // ✅ Dev with React 19
+    "react": "^19.0.0", // ✅ Dev with React 19
     "react-native": "^0.81.0",
     "typescript": "^5.3.3"
   }
@@ -45,22 +45,23 @@ This document details all the setup steps required to integrate an Ignite Expo R
 
 ```json
 {
-  "name": "mobile",                    // ✅ Changed from "mobile-new"
+  "name": "mobile", // ✅ Changed from "mobile-new"
   "scripts": {
-    "dev": "expo start --port 8082",   // ✅ Use different port to avoid conflicts
-    "build": "tsc --noEmit",           // ✅ Added for Turborepo
-    "type-check": "tsc --noEmit",      // ✅ Added for Turborepo
+    "dev": "expo start --port 8082", // ✅ Use different port to avoid conflicts
+    "build": "tsc --noEmit", // ✅ Added for Turborepo
+    "type-check": "tsc --noEmit", // ✅ Added for Turborepo
     "clean": "rm -rf .expo node_modules" // ✅ Added for Turborepo
   },
   "dependencies": {
-    "@repo/ui": "*",                   // ✅ Added shared UI package
+    "@repo/ui": "*" // ✅ Added shared UI package
     // ... other Ignite dependencies
   }
   // ❌ Removed: "packageManager": "yarn@3.8.0"
 }
 ```
 
-**Why:** 
+**Why:**
+
 - Changed name to match workspace convention
 - Added custom port to avoid conflicts with other dev servers
 - Added Turborepo-compatible scripts
@@ -114,7 +115,8 @@ config.resolver.sourceExts.push("cjs")
 module.exports = config
 ```
 
-**Why:** 
+**Why:**
+
 - Tells Metro to watch the entire monorepo
 - Resolves packages from both app and root node_modules
 - Prevents hierarchical lookup to ensure consistent resolution
@@ -130,19 +132,19 @@ module.exports = config
 ```json
 {
   "devDependencies": {
-    "ajv": "^8.17.1",                    // ✅ Schema validation
+    "ajv": "^8.17.1", // ✅ Schema validation
     "turbo": "^2.0.0",
     "typescript": "^5.3.3",
-    "expo": "~54.0.12",                  // ✅ Expo SDK
-    "@expo/config-plugins": "latest",    // ✅ For config plugins
-    "babel-preset-expo": "latest",       // ✅ Babel preset
-    "expo-modules-core": "latest",       // ✅ Core modules
-    "expo-asset": "latest",              // ✅ Asset management
-    "expo-font": "latest",               // ✅ Font loading
-    "expo-constants": "latest",          // ✅ Constants
-    "expo-linking": "latest",            // ✅ Deep linking
-    "expo-splash-screen": "latest",      // ✅ Splash screen
-    "expo-status-bar": "latest"          // ✅ Status bar
+    "expo": "~54.0.12", // ✅ Expo SDK
+    "@expo/config-plugins": "latest", // ✅ For config plugins
+    "babel-preset-expo": "latest", // ✅ Babel preset
+    "expo-modules-core": "latest", // ✅ Core modules
+    "expo-asset": "latest", // ✅ Asset management
+    "expo-font": "latest", // ✅ Font loading
+    "expo-constants": "latest", // ✅ Constants
+    "expo-linking": "latest", // ✅ Deep linking
+    "expo-splash-screen": "latest", // ✅ Splash screen
+    "expo-status-bar": "latest" // ✅ Status bar
   }
 }
 ```
@@ -161,7 +163,8 @@ module.exports = config
 {
   "$schema": "https://turbo.build/schema.json",
   "globalDependencies": ["**/.env.*local"],
-  "tasks": {  // ✅ Changed from "pipeline" to "tasks" for Turbo 2.0
+  "tasks": {
+    // ✅ Changed from "pipeline" to "tasks" for Turbo 2.0
     "build": {
       "dependsOn": ["^build"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**", "build/**"]
@@ -215,13 +218,15 @@ packages/ui/
 ```
 
 ### Web Export (`src/index.ts`):
+
 ```typescript
-export { Button } from './web/Button';
+export { Button } from "./web/Button"
 ```
 
 ### Native Export (`src/native/index.ts`):
+
 ```typescript
-export { Button } from './Button';
+export { Button } from "./Button"
 ```
 
 **Why:** Separate implementations allow platform-optimized components while maintaining the same API.
@@ -235,7 +240,7 @@ export { Button } from './Button';
 **File:** `apps/mobileNew/app/screens/SharedUIDemo.tsx`
 
 ```typescript
-import { Button } from "@repo/ui/native"  // ✅ Import from native export
+import { Button } from "@repo/ui/native" // ✅ Import from native export
 import { Screen } from "../components/Screen"
 import { Text } from "../components/Text"
 import { spacing } from "../theme/spacing"
@@ -263,8 +268,8 @@ export type AppStackParamList = {
 }
 
 // In AppStack component:
-<Stack.Screen 
-  name="SharedUIDemo" 
+<Stack.Screen
+  name="SharedUIDemo"
   component={SharedUIDemoScreen}
   options={{ title: "Shared UI Demo" }}
 />
@@ -337,6 +342,7 @@ npm install
 ### React 19 Type Errors
 
 You may see TypeScript errors like:
+
 ```
 'Stack.Navigator' cannot be used as a JSX component
 'NavigationContainer' cannot be used as a JSX component
@@ -344,6 +350,7 @@ You may see TypeScript errors like:
 ```
 
 **These are harmless!** They occur because:
+
 - React 19 changed JSX type definitions
 - React Navigation hasn't updated types for React 19 yet
 - The app will run perfectly despite these type errors
@@ -378,13 +385,13 @@ import { Button } from '@repo/ui/native';
 
 ## 13. Key Differences Between Implementations
 
-| Feature | Web (React DOM) | Mobile (React Native) |
-|---------|----------------|----------------------|
-| Base Component | `<button>` | `<TouchableOpacity>` |
-| Text Wrapper | Direct children | `<Text>` component |
-| Styling | Tailwind CSS classes | StyleSheet API |
-| Event Handler | `onClick` | `onPress` |
-| Event Type | `() => void` | `(event: GestureResponderEvent) => void` |
+| Feature        | Web (React DOM)      | Mobile (React Native)                    |
+| -------------- | -------------------- | ---------------------------------------- |
+| Base Component | `<button>`           | `<TouchableOpacity>`                     |
+| Text Wrapper   | Direct children      | `<Text>` component                       |
+| Styling        | Tailwind CSS classes | StyleSheet API                           |
+| Event Handler  | `onClick`            | `onPress`                                |
+| Event Type     | `() => void`         | `(event: GestureResponderEvent) => void` |
 
 ---
 
@@ -416,6 +423,7 @@ npm run dev  # From root, starts all apps in parallel
 ```
 
 **What happens:**
+
 1. UI package compiles TypeScript to JavaScript
 2. Web app transpiles `@repo/ui` with Next.js
 3. Mobile app bundles with Metro, resolving from monorepo
@@ -447,13 +455,14 @@ If you encounter issues, verify:
 ✅ **Version Flexibility**: Works with React 18 and 19  
 ✅ **Scalable**: Easy to add more shared packages  
 ✅ **Fast Builds**: Turborepo caching and parallel execution  
-✅ **Production Ready**: Ignite boilerplate best practices  
+✅ **Production Ready**: Ignite boilerplate best practices
 
 ---
 
 ## 18. Summary of All Changes
 
 ### Files Modified:
+
 1. ✅ `packages/ui/package.json` - React version compatibility
 2. ✅ `apps/mobileNew/package.json` - Workspace integration
 3. ✅ `apps/mobileNew/metro.config.js` - Monorepo resolution
@@ -462,12 +471,14 @@ If you encounter issues, verify:
 6. ✅ `.npmrc` - Legacy peer deps
 
 ### Files Created:
+
 1. ✅ `packages/ui/src/web/Button.tsx` - Web implementation
 2. ✅ `packages/ui/src/native/Button.tsx` - Native implementation
 3. ✅ `apps/mobileNew/app/screens/SharedUIDemo.tsx` - Demo screen
 4. ✅ `SETUP.md`, `ARCHITECTURE.md`, `SUMMARY.md` - Documentation
 
 ### Files Updated:
+
 1. ✅ `apps/mobileNew/app/navigators/AppNavigator.tsx` - Navigation
 2. ✅ `apps/mobileNew/app/screens/WelcomeScreen.tsx` - Demo button
 
@@ -489,6 +500,7 @@ To extend this setup:
 ## 🎉 Conclusion
 
 You now have a fully functional Turborepo monorepo with:
+
 - ✅ Ignite Expo mobile app (React 19)
 - ✅ Next.js web app (React 18)
 - ✅ Shared UI components working across both

@@ -1,9 +1,9 @@
 // React Native components
-export { Button } from './Button';
+export { Button } from "./Button"
 
 // Shared components (React Native Web - works on both web and native)
-export { Card, Avatar } from '../ui-shared';
-export type { CardProps, AvatarProps } from '../ui-shared';
+export { Card, Avatar } from "../ui-shared"
+export type { CardProps, AvatarProps } from "../ui-shared"
 
 // Common types
-export type { AlertOptions, AlertButton, AlertService } from '../common/types';
+export type { AlertOptions, AlertButton, AlertService } from "../common/types"

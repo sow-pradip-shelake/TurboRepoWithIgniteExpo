@@ -31,7 +31,7 @@
 ```
 apps/web
   └── depends on @repo/ui (web export)
-  
+
 apps/mobile
   └── depends on @repo/ui/native (native export)
 
@@ -146,16 +146,17 @@ Root tsconfig (implicit)
 
 ### Button Component Comparison
 
-| Feature | Web (React DOM) | Mobile (React Native) |
-|---------|----------------|----------------------|
-| **Base Element** | `<button>` | `<TouchableOpacity>` |
-| **Text Wrapper** | Direct children | `<Text>` component |
-| **Styling** | Tailwind CSS classes | StyleSheet API |
-| **Event Handler** | `onClick` | `onPress` |
-| **Disabled State** | `disabled` prop | `disabled` prop |
-| **Variants** | CSS classes | Style objects |
+| Feature            | Web (React DOM)      | Mobile (React Native) |
+| ------------------ | -------------------- | --------------------- |
+| **Base Element**   | `<button>`           | `<TouchableOpacity>`  |
+| **Text Wrapper**   | Direct children      | `<Text>` component    |
+| **Styling**        | Tailwind CSS classes | StyleSheet API        |
+| **Event Handler**  | `onClick`            | `onPress`             |
+| **Disabled State** | `disabled` prop      | `disabled` prop       |
+| **Variants**       | CSS classes          | Style objects         |
 
 ### Web Button
+
 ```typescript
 <button className="bg-blue-600 text-white px-4 py-2 rounded-lg">
   Click me
@@ -163,6 +164,7 @@ Root tsconfig (implicit)
 ```
 
 ### Native Button
+
 ```typescript
 <TouchableOpacity style={{ backgroundColor: '#2563eb', padding: 12 }}>
   <Text style={{ color: '#ffffff' }}>Press me</Text>
@@ -172,12 +174,14 @@ Root tsconfig (implicit)
 ## 🎨 Styling Strategy
 
 ### Web (Tailwind CSS)
+
 - Utility-first CSS framework
 - Configured in `apps/web/tailwind.config.js`
 - Scans UI package for classes
 - JIT compilation for optimal bundle size
 
 ### Mobile (StyleSheet API)
+
 - React Native's built-in styling
 - JavaScript objects for styles
 - Platform-specific adjustments possible
@@ -190,14 +194,14 @@ All components are fully typed with TypeScript:
 ```typescript
 // Shared interface pattern
 export interface ButtonProps {
-  children: React.ReactNode;
-  variant?: 'primary' | 'secondary' | 'outline';
-  disabled?: boolean;
+  children: React.ReactNode
+  variant?: "primary" | "secondary" | "outline"
+  disabled?: boolean
   // Platform-specific props
-  onClick?: () => void;      // Web only
-  onPress?: () => void;      // Native only
-  className?: string;        // Web only
-  style?: ViewStyle;         // Native only
+  onClick?: () => void // Web only
+  onPress?: () => void // Native only
+  className?: string // Web only
+  style?: ViewStyle // Native only
 }
 ```
 
@@ -240,6 +244,7 @@ packages/ui/
 ## 📈 Scalability
 
 This architecture supports:
+
 - ✅ Multiple web apps
 - ✅ Multiple mobile apps
 - ✅ Multiple shared packages
@@ -248,6 +253,7 @@ This architecture supports:
 - ✅ Design system packages
 
 Example future structure:
+
 ```
 packages/
   ├── ui/              # UI components

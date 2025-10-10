@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react"
 import {
   TouchableOpacity,
   Text,
@@ -6,42 +6,42 @@ import {
   ViewStyle,
   TextStyle,
   GestureResponderEvent,
-} from 'react-native';
+} from "react-native"
 
 export interface ButtonProps {
-  children: React.ReactNode;
-  onPress?: (event: GestureResponderEvent) => void;
-  variant?: 'primary' | 'secondary' | 'outline';
-  disabled?: boolean;
-  style?: ViewStyle;
-  textStyle?: TextStyle;
+  children: React.ReactNode
+  onPress?: (event: GestureResponderEvent) => void
+  variant?: "primary" | "secondary" | "outline"
+  disabled?: boolean
+  style?: ViewStyle
+  textStyle?: TextStyle
 }
 
 export const Button: React.FC<ButtonProps> = ({
   children,
   onPress,
-  variant = 'primary',
+  variant = "primary",
   disabled = false,
   style,
   textStyle,
 }) => {
   const buttonStyles = [
     styles.button,
-    variant === 'primary' && styles.primaryButton,
-    variant === 'secondary' && styles.secondaryButton,
-    variant === 'outline' && styles.outlineButton,
+    variant === "primary" && styles.primaryButton,
+    variant === "secondary" && styles.secondaryButton,
+    variant === "outline" && styles.outlineButton,
     disabled && styles.disabledButton,
     style,
-  ];
+  ]
 
   const textStyles = [
     styles.text,
-    variant === 'primary' && styles.primaryText,
-    variant === 'secondary' && styles.secondaryText,
-    variant === 'outline' && styles.outlineText,
+    variant === "primary" && styles.primaryText,
+    variant === "secondary" && styles.secondaryText,
+    variant === "outline" && styles.outlineText,
     disabled && styles.disabledText,
     textStyle,
-  ];
+  ]
 
   return (
     <TouchableOpacity
@@ -52,45 +52,45 @@ export const Button: React.FC<ButtonProps> = ({
     >
       <Text style={textStyles}>{children}</Text>
     </TouchableOpacity>
-  );
-};
+  )
+}
 
 const styles = StyleSheet.create({
   button: {
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   primaryButton: {
-    backgroundColor: '#2563eb',
+    backgroundColor: "#2563eb",
   },
   secondaryButton: {
-    backgroundColor: '#4b5563',
+    backgroundColor: "#4b5563",
   },
   outlineButton: {
-    backgroundColor: 'transparent',
+    backgroundColor: "transparent",
     borderWidth: 2,
-    borderColor: '#2563eb',
+    borderColor: "#2563eb",
   },
   disabledButton: {
     opacity: 0.5,
   },
   text: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   primaryText: {
-    color: '#ffffff',
+    color: "#ffffff",
   },
   secondaryText: {
-    color: '#ffffff',
+    color: "#ffffff",
   },
   outlineText: {
-    color: '#2563eb',
+    color: "#2563eb",
   },
   disabledText: {
     opacity: 0.7,
   },
-});
+})

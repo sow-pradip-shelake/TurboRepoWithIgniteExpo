@@ -25,21 +25,21 @@ export function SharedUIDemoScreen() {
           <Text style={styles.description}>
             These Card components use React Native Web and work identically on both web and mobile
           </Text>
-          
+
           <Card
             title="Product Card"
             description="This is a basic card component that works on both web and mobile platforms using React Native Web."
             variant="default"
             style={styles.cardSpacing}
           />
-          
+
           <Card
             title="Elevated Card"
             description="An elevated card with enhanced shadow for better visual hierarchy."
             variant="elevated"
             style={styles.cardSpacing}
           />
-          
+
           <Card
             title="Interactive Card"
             description="This card is pressable and shows how interactions work across platforms."
@@ -65,18 +65,10 @@ export function SharedUIDemoScreen() {
             >
               Increment
             </Button>
-            <Button
-              variant="secondary"
-              onPress={() => setCount(count - 1)}
-              style={styles.button}
-            >
+            <Button variant="secondary" onPress={() => setCount(count - 1)} style={styles.button}>
               Decrement
             </Button>
-            <Button
-              variant="outline"
-              onPress={() => setCount(0)}
-              style={styles.button}
-            >
+            <Button variant="outline" onPress={() => setCount(0)} style={styles.button}>
               Reset
             </Button>
           </View>

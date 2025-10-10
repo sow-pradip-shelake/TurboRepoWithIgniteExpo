@@ -54,5 +54,5 @@ The `ui` package contains reusable components that can be imported by both the w
 
 ```typescript
 // In web or mobile app
-import { Button } from '@repo/ui';
+import { Button } from "@repo/ui"
 ```

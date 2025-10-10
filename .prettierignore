@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.next/
+.expo/
+coverage/
+*.min.js
+*.bundle.js
+webpack.js
+webpack.*.js
+yarn.lock
+package-lock.json

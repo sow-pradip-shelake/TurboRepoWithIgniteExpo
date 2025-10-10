@@ -12,6 +12,21 @@ module.exports = {
     "prettier",
   ],
   plugins: ["reactotron", "prettier"],
+  settings: {
+    "import/resolver": {
+      typescript: {
+        alwaysTryTypes: true,
+        project: "./tsconfig.json",
+      },
+      alias: {
+        map: [
+          ["@", "./app"],
+          ["@assets", "./assets"],
+        ],
+        extensions: [".ts", ".tsx", ".js", ".jsx"],
+      },
+    },
+  },
   rules: {
     "prettier/prettier": "error",
     // typescript-eslint
@@ -28,6 +43,7 @@ module.exports = {
     "@typescript-eslint/no-var-requires": 0,
     "@typescript-eslint/no-require-imports": 0,
     "@typescript-eslint/no-empty-object-type": 0,
+    "@typescript-eslint/no-empty-interface": 0,
     // eslint
     "no-use-before-define": 0,
     "no-restricted-imports": [
@@ -57,6 +73,7 @@ module.exports = {
     "react/prop-types": 0,
     // react-native
     "react-native/no-raw-text": 0,
+    "react-native/no-inline-styles": "off",
     // reactotron
     "reactotron/no-tron-in-production": "error",
     // eslint-config-standard overrides
@@ -101,5 +118,10 @@ module.exports = {
       },
     ],
     "import/newline-after-import": 1,
+    "import/no-named-as-default": "off",
+    "import/no-named-as-default-member": "off",
+    "import/no-duplicates": "warn",
+    // Override expo config rules
+    "import/no-unresolved": "off",
   },
 }

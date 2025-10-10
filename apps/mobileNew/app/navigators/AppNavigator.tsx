@@ -80,8 +80,8 @@ const AppStack = () => {
           <Stack.Screen name="Welcome" component={WelcomeScreen} />
           {/* @demo remove-block-start */}
           <Stack.Screen name="Demo" component={DemoNavigator} />
-          <Stack.Screen 
-            name="SharedUIDemo" 
+          <Stack.Screen
+            name="SharedUIDemo"
             component={SharedUIDemoScreen}
             options={{ title: "Shared UI Demo" }}
           />
